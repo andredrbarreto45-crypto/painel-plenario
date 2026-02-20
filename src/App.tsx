@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const vereadoresMock = [
@@ -60,7 +60,7 @@ export default function App() {
           marginBottom: 30,
         }}
       >
-        {Object.entries(totais).map(([tipo, valor]) => (
+        {Object.entries(totais).map(([tipo, valor]: [string, number]) => (
           <motion.div
             key={tipo}
             initial={{ scale: 0.9, opacity: 0 }}
