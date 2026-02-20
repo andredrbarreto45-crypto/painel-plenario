@@ -13,7 +13,13 @@ type Vereador = {
   nome: string;
   voto: "SIM" | "NÃO" | "ABSTENÇÃO";
 };
-
+const vereadoresMock: Vereador[] = [
+  { nome: "André Barreto", voto: "SIM" },
+  { nome: "Maria Souza", voto: "NÃO" },
+  { nome: "Carlos Lima", voto: "ABSTENÇÃO" },
+  { nome: "João Pedro", voto: "SIM" },
+  { nome: "Ana Clara", voto: "SIM" },
+];
 function calcularTotais(lista: Vereador[]) {
   return {
     SIM: lista.filter(v => v.voto === "SIM").length,
