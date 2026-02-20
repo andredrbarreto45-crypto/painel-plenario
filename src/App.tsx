@@ -9,18 +9,7 @@ const vereadoresMock = [
   { nome: "Ana Clara", voto: "SIM" },
 ];
 
-type Vereador = {
-  nome: string;
-  voto: "SIM" | "NÃO" | "ABSTENÇÃO";
-};
-const vereadoresMock: Vereador[] = [
-  { nome: "André Barreto", voto: "SIM" },
-  { nome: "Maria Souza", voto: "NÃO" },
-  { nome: "Carlos Lima", voto: "ABSTENÇÃO" },
-  { nome: "João Pedro", voto: "SIM" },
-  { nome: "Ana Clara", voto: "SIM" },
-];
-function calcularTotais(lista: Vereador[]) {
+function calcularTotais(lista: any[]) {
   return {
     SIM: lista.filter(v => v.voto === "SIM").length,
     NÃO: lista.filter(v => v.voto === "NÃO").length,
@@ -29,14 +18,14 @@ function calcularTotais(lista: Vereador[]) {
 }
 
 export default function App() {
-  const [vereadores] = useState<Vereador[]>(vereadoresMock);
+  const [vereadores] = useState(vereadoresMock);
   const [totais, setTotais] = useState(calcularTotais(vereadoresMock));
 
   useEffect(() => {
     setTotais(calcularTotais(vereadores));
   }, [vereadores]);
 
-  const corVoto = {
+  const corVoto: any = {
     SIM: "#16a34a",
     NÃO: "#dc2626",
     ABSTENÇÃO: "#eab308",
@@ -65,11 +54,7 @@ export default function App() {
         }}
       >
         {Object.entries(totais).map(([tipo, valor]) => (
-          <motion.div
-            key={tipo}
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-          >
+          <motion.div key={tipo}>
             <div
               style={{
                 background: "#1e293b",
@@ -106,9 +91,6 @@ export default function App() {
           {vereadores.map((v, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
               style={{
                 display: "flex",
                 justifyContent: "space-between",
