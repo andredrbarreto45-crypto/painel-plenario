@@ -25,96 +25,15 @@ export default function App() {
     setTotais(calcularTotais(vereadores));
   }, [vereadores]);
 
-  const corVoto: any = {
-    SIM: "#16a34a",
-    NÃO: "#dc2626",
-    ABSTENÇÃO: "#eab308",
-  };
-
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "#0f172a",
-        color: "white",
-        padding: 24,
-        fontFamily: "Arial",
-      }}
-    >
-      <h1 style={{ fontSize: 40, textAlign: "center", marginBottom: 30 }}>
-        Painel do Plenário
-      </h1>
+    <div style={{ padding: 40 }}>
+      <h1>Painel do Plenário</h1>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-          gap: 16,
-          marginBottom: 30,
-        }}
-      >
-        {Object.entries(totais).map(([tipo, valor]) => (
-          <motion.div key={tipo}>
-            <div
-              style={{
-                background: "#1e293b",
-                borderRadius: 16,
-                padding: 20,
-                textAlign: "center",
-              }}
-            >
-              <p style={{ opacity: 0.7 }}>{tipo}</p>
-              <p style={{ fontSize: 48, fontWeight: "bold" }}>{valor}</p>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+      <h2>Totais</h2>
+      <pre>{JSON.stringify(totais, null, 2)}</pre>
 
-      <div
-        style={{
-          background: "#1e293b",
-          borderRadius: 16,
-          padding: 20,
-        }}
-      >
-        <h2 style={{ fontSize: 24, marginBottom: 16 }}>
-          Votação Individual
-        </h2>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: 12,
-          }}
-        >
-          {vereadores.map((v, i) => (
-            <motion.div
-              key={i}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                background: "#0f172a",
-                borderRadius: 12,
-                padding: 12,
-              }}
-            >
-              <span>{v.nome}</span>
-              <span
-                style={{
-                  background: corVoto[v.voto],
-                  padding: "4px 10px",
-                  borderRadius: 8,
-                  fontWeight: "bold",
-                }}
-              >
-                {v.voto}
-              </span>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+      <h2>Votação Individual</h2>
+      <pre>{JSON.stringify(vereadores, null, 2)}</pre>
     </div>
   );
 }
