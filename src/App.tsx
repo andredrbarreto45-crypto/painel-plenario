@@ -9,32 +9,31 @@ const vereadoresMock = [
   { nome: "Ana Clara", voto: "SIM" },
 ];
 
-function calcularTotais(lista: { nome: string; voto: string }[]) {
-  return lista.reduce(
-    (acc: any, v) => {
-      acc[v.voto] = (acc[v.voto] || 0) + 1;
-      return acc;
-    },
-    { SIM: 0, "NÃO": 0, "ABSTENÇÃO": 0 }
-  );
+type Vereador = {
+  nome: string;
+  voto: "SIM" | "NÃO" | "ABSTENÇÃO";
+};
+
+function calcularTotais(lista: Vereador[]) {
+  return {
+    SIM: lista.filter(v => v.voto === "SIM").length,
+    NÃO: lista.filter(v => v.voto === "NÃO").length,
+    ABSTENÇÃO: lista.filter(v => v.voto === "ABSTENÇÃO").length,
+  };
 }
 
 export default function App() {
-  const [vereadores] = useState(vereadoresMock);
+  const [vereadores] = useState<Vereador[]>(vereadoresMock);
   const [totais, setTotais] = useState(calcularTotais(vereadoresMock));
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setTotais(calcularTotais(vereadores));
-    }, 1000);
-
-    return () => clearInterval(interval);
+    setTotais(calcularTotais(vereadores));
   }, [vereadores]);
 
-  const corVoto: any = {
+  const corVoto = {
     SIM: "#16a34a",
-    "NÃO": "#dc2626",
-    "ABSTENÇÃO": "#eab308",
+    NÃO: "#dc2626",
+    ABSTENÇÃO: "#eab308",
   };
 
   return (
@@ -44,14 +43,13 @@ export default function App() {
         background: "#0f172a",
         color: "white",
         padding: 24,
-        fontFamily: "Arial, sans-serif",
+        fontFamily: "Arial",
       }}
     >
       <h1 style={{ fontSize: 40, textAlign: "center", marginBottom: 30 }}>
         Painel do Plenário
       </h1>
 
-      {/* Totais */}
       <div
         style={{
           display: "grid",
@@ -60,7 +58,7 @@ export default function App() {
           marginBottom: 30,
         }}
       >
-        {Object.entries(totais).map(([tipo, valor]: [string, number]) => (
+        {Object.entries(totais).map(([tipo, valor]) => (
           <motion.div
             key={tipo}
             initial={{ scale: 0.9, opacity: 0 }}
@@ -81,7 +79,6 @@ export default function App() {
         ))}
       </div>
 
-      {/* Lista de vereadores */}
       <div
         style={{
           background: "#1e293b",
@@ -89,7 +86,9 @@ export default function App() {
           padding: 20,
         }}
       >
-        <h2 style={{ fontSize: 24, marginBottom: 16 }}>Votação Individual</h2>
+        <h2 style={{ fontSize: 24, marginBottom: 16 }}>
+          Votação Individual
+        </h2>
 
         <div
           style={{
@@ -114,7 +113,6 @@ export default function App() {
               }}
             >
               <span>{v.nome}</span>
-
               <span
                 style={{
                   background: corVoto[v.voto],
